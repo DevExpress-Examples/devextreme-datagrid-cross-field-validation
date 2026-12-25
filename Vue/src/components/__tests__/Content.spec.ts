@@ -1,11 +1,11 @@
 import { describe, it, expect } from 'vitest';
 
 import { mount } from '@vue/test-utils';
-import Content from '../HomeContent.vue';
+import DataGridValidation from '../DataGridValidation.vue';
 
-describe('Content', () => {
-  it('renders properly', () => {
-    const wrapper = mount(Content, { props: { text: 'count' } });
-    expect(wrapper.text()).toContain('count');
+describe('DataGridValidation', () => {
+  it('renders the DevExtreme widget', () => {
+    const wrapper = mount(DataGridValidation);
+    expect(wrapper.find('.dx-datagrid').exists()).toBe(true);
   });
 });
