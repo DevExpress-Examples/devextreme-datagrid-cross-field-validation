@@ -1,8 +1,8 @@
-import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
+import { Component, viewChild } from '@angular/core';
 import type { ValidationCallbackData } from 'devextreme-angular/common';
-import { DxDataGridComponent, DxDataGridModule, type DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
+import { DxDataGridComponent, DxDataGridModule, DxSelectBoxModule } from 'devextreme-angular';
+import type { DxDataGridTypes } from 'devextreme-angular/ui/data-grid';
 import type { DxDateBoxTypes } from 'devextreme-angular/ui/date-box';
-import { DxSelectBoxModule } from 'devextreme-angular/ui/select-box';
 import type { DxSelectBoxTypes } from 'devextreme-angular/ui/select-box';
 import Validator from 'devextreme/ui/validator';
 import { EmployeeModel, Service } from './app.service';
@@ -11,11 +11,10 @@ import { EmployeeModel, Service } from './app.service';
   selector: 'app-root',
   imports: [DxDataGridModule, DxSelectBoxModule],
   templateUrl: './app.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./app.component.scss'],
 })
 export class AppComponent {
-  @ViewChild('grid', { static: false }) grid!: DxDataGridComponent;
+  readonly grid = viewChild.required<DxDataGridComponent>('grid');
 
   service: Service;
 
@@ -35,7 +34,7 @@ export class AppComponent {
   }
 
   changeEditingMode(e: DxSelectBoxTypes.ValueChangedEvent): void {
-    this.grid.instance.option('editing.mode', e.value);
+    this.grid().instance.option('editing.mode', e.value);
   }
 
   onInitNewRow(e: DxDataGridTypes.InitNewRowEvent): void {
