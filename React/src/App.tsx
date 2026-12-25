@@ -5,7 +5,7 @@ import DataGrid, {
 } from 'devextreme-react/data-grid';
 import type { DateBoxTypes } from 'devextreme-react/date-box';
 import SelectBox, { type SelectBoxTypes } from 'devextreme-react/select-box';
-import 'devextreme/dist/css/dx.material.blue.light.compact.css';
+import 'devextreme/dist/css/dx.fluent-next.blue.light.compact.css';
 import Validator from 'devextreme/ui/validator';
 import { useCallback, useState } from 'react';
 import './App.css';
